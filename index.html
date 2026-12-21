@@ -871,6 +871,130 @@
       .ring-3 { width: 122px; height: 122px; }
       .ring-core { width: 70px; height: 70px; font-size: 0.65rem; }
     }
+
+    /* Glossary Tab */
+    .glossary-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.15rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.05rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .glossary-search {
+      flex: 1 1 240px;
+      padding: 0.6rem 0.9rem;
+      border: 1.5px solid var(--border-light);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background: var(--bg-subtle);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .glossary-search:focus {
+      border-color: var(--teal-accent);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+    }
+
+    .glossary-scope {
+      display: inline-flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 0.95rem;
+    }
+
+    .term-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-right: 4px solid var(--teal-accent);
+      border-radius: var(--radius);
+      padding: 1.05rem 1.15rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .term-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .term-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .term-en {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--teal-dark-3);
+      direction: ltr;
+      text-align: left;
+    }
+
+    .term-lec-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--blue-soft);
+      color: var(--blue-text);
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .term-ar {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #0f766e;
+      background: var(--teal-soft);
+      border: 1px solid #99f6e4;
+      padding: 0.12rem 0.55rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    .term-def {
+      font-size: 0.89rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .glossary-count-note {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      margin-bottom: 0.85rem;
+      font-weight: 600;
+    }
+
+    .glossary-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 2rem 1rem;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-light);
+      border-radius: var(--radius);
+      color: var(--text-light);
+      font-size: 0.95rem;
+    }
   </style>
 </head>
 <body>
@@ -894,6 +1018,10 @@
           <div class="stat-pill">
             <div class="stat-num" id="stat-written">0</div>
             <div class="stat-label">سؤال مقالي</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-num" id="stat-terms">0</div>
+            <div class="stat-label">مصطلح</div>
           </div>
         </div>
       </div>
@@ -934,6 +1062,9 @@
         </button>
         <button class="tab-btn" data-tab="written" id="tab-written">
           أسئلة مقالية <span class="tab-badge" id="badge-written">0</span>
+        </button>
+        <button class="tab-btn" data-tab="glossary" id="tab-glossary">
+          المصطلحات <span class="tab-badge" id="badge-glossary">0</span>
         </button>
       </div>
 
@@ -1006,6 +1137,43 @@
             </div>
           </div>
         `,
+        terms: [
+          {
+                    "en": "Network Analysis",
+                    "ar": "تحليل الشبكة",
+                    "def": "دراسة الشبكة الحالية وتحديد متطلبات المستخدمين والتطبيقات وحركة المرور والمخاطر (ماذا نحتاج؟)."
+          },
+          {
+                    "en": "Network Architecture",
+                    "ar": "هيكلية / معمارية الشبكة",
+                    "def": "تحويل المتطلبات إلى بنية عالية المستوى (الطوبولوجيا، VLANs، التوجيه، الأمان) قبل اختيار موديلات الأجهزة."
+          },
+          {
+                    "en": "Network Design",
+                    "ar": "تصميم الشبكة",
+                    "def": "وضع الخطة التنفيذية الدقيقة التي تحدد الموردين والموديلات والمنافذ والكابلات والمواقع الفعلية."
+          },
+          {
+                    "en": "Implementation",
+                    "ar": "التنفيذ والتشغيل",
+                    "def": "تركيب المعدات وتطبيق الإعدادات والتحقق من مطابقة الأداء للمتطلبات ومراقبة الشبكة باستمرار."
+          },
+          {
+                    "en": "Premature Solution Selection",
+                    "ar": "اختيار الحل قبل الأوان",
+                    "def": "خطأ شائع يحدث عند شراء معدات جديدة أو أسرع قبل تحليل السبب الجذري للمشكلة."
+          },
+          {
+                    "en": "Requirements Gathering",
+                    "ar": "جمع المتطلبات",
+                    "def": "عملية تحديد أهداف الأداء والاعتمادية والأمان والتوسع المطلوبة من الشبكة الجديدة أو المطورة."
+          },
+          {
+                    "en": "Multi-access Networks",
+                    "ar": "الشبكات متعددة الوصول",
+                    "def": "شبكات يتشارك فيها أكثر من جهاز نفس الوسط الفيزيائي للاتصال، مما يتطلب آليات لتنظيم الوصول وتجنب التصادم."
+          }
+],
         mcqs: [
           {
             star: true,
@@ -1121,6 +1289,63 @@
             </div>
           </div>
         `,
+        terms: [
+          {
+                    "en": "Scope",
+                    "ar": "نطاق المشروع",
+                    "def": "الحدود التي توضح ما يمكن للفريق الهندسي تغييره والتحكم فيه داخل المشروع مقارنة بما يقع خارجه."
+          },
+          {
+                    "en": "External Dependency",
+                    "ar": "اعتماد خارجي",
+                    "def": "عنصر خارج سيطرة الفريق (مثل خطوط WAN من مزود الخدمة) يؤثر على أداء أو خطة الشبكة."
+          },
+          {
+                    "en": "Baseline",
+                    "ar": "خط الأساس",
+                    "def": "قياسات موثقة لأداء الشبكة في أوقات الذروة والهدوء لاستخدامها كمرجع عند التقييم والمقارنة."
+          },
+          {
+                    "en": "Throughput",
+                    "ar": "الإنتاجية الفعلية",
+                    "def": "معدل نقل البيانات الناجح فعلياً عبر الشبكة أو الرابط في وحدة الزمن."
+          },
+          {
+                    "en": "Utilization",
+                    "ar": "نسبة الاستخدام",
+                    "def": "النسبة المئوية من السعة الكلية للرابط أو الجهاز التي تُستخدم حالياً في نقل البيانات."
+          },
+          {
+                    "en": "Latency",
+                    "ar": "زمن التأخير (الكمون)",
+                    "def": "الوقت الكلي الذي تستغرقه الحزمة للوصول من المرسل إلى المستقبل."
+          },
+          {
+                    "en": "Jitter",
+                    "ar": "التباين في التأخير",
+                    "def": "مقدار التذبذب أو الاختلاف في أزمنة وصول الحزم المتتالية، ويؤثر بشدة على الصوت والفيديو."
+          },
+          {
+                    "en": "Packet Loss",
+                    "ar": "فقدان الحزم",
+                    "def": "نسبة الحزم التي تفشل في الوصول إلى وجهتها بسبب الازدحام أو أخطاء الوسط الناقل."
+          },
+          {
+                    "en": "Availability",
+                    "ar": "الإتاحة",
+                    "def": "نسبة الوقت الذي تكون فيه الشبكة أو الخدمة متاحة وتعمل بشكل سليم للمستخدمين."
+          },
+          {
+                    "en": "Serialization Delay (d_serial)",
+                    "ar": "تأخير الإرسال / التسلسل",
+                    "def": "الزمن اللازم لدفع بتات الإطار إلى الرابط، ويُحسب بالمعادلة L / R (حجم البيانات ÷ سرعة الرابط)."
+          },
+          {
+                    "en": "Propagation Delay (d_prop)",
+                    "ar": "تأخير الانتشار",
+                    "def": "الزمن اللازم لانتقال الإشارة الفيزيائية عبر الوسط الناقل من المرسل إلى المستقبل (المسافة ÷ سرعة الانتشار)."
+          }
+],
         mcqs: [
           {
             star: false,
@@ -1254,6 +1479,58 @@
             </div>
           </div>
         `,
+        terms: [
+          {
+                    "en": "Access Layer",
+                    "ar": "طبقة الوصول",
+                    "def": "الطبقة التي توصل الأجهزة الطرفية بالشبكة، وتوفر PoE، وتعيين VLANs، ومصادقة الحافة."
+          },
+          {
+                    "en": "Distribution Layer",
+                    "ar": "طبقة التوزيع / التجميع",
+                    "def": "الطبقة المسؤولة عن تجميع سويتشات الوصول، والتوجيه بين VLANs، وتطبيق السياسات، وعزل الأعطال."
+          },
+          {
+                    "en": "Core Layer",
+                    "ar": "طبقة القلب",
+                    "def": "العمود الفقري للشبكة؛ توفر نقلاً فائق السرعة ومنخفض التأخير بين بلوكات التوزيع مع أعلى اعتمادية."
+          },
+          {
+                    "en": "Collapsed Core",
+                    "ar": "القلب المدمج",
+                    "def": "تصميم للشبكات الصغيرة والمتوسطة تُدمج فيه وظائف Core و Distribution في نفس الأجهزة الفيزيائية."
+          },
+          {
+                    "en": "PoE (Power over Ethernet)",
+                    "ar": "الطاقة عبر الإيثرنت",
+                    "def": "تقنية تنقل الطاقة الكهربائية مع البيانات عبر كابل الشبكة لتشغيل الأجهزة مثل APs وكاميرات IP."
+          },
+          {
+                    "en": "Physical vs. Logical Topology",
+                    "ar": "الطوبولوجيا الفيزيائية مقابل المنطقية",
+                    "def": "الفيزيائية تصف أماكن الكابلات والمنافذ والغرف، بينما المنطقية تصف مسار البيانات مثل VLANs والروابط المنطقية."
+          },
+          {
+                    "en": "Trunk Link",
+                    "ar": "وصلة جذع",
+                    "def": "رابط شبكي يحمل حركة مرور عدة شبكات VLAN مختلفة في نفس الوقت بين السويتشات."
+          },
+          {
+                    "en": "Oversubscription Ratio",
+                    "ar": "نسبة التحميل الزائد",
+                    "def": "نسبة السعة الكلية لمنافذ الوصول إلى سعة الوصلة الصاعدة: Total Access Capacity ÷ Available Uplink."
+          },
+          {
+                    "en": "Resilience Check",
+                    "ar": "التحقق من المرونة",
+                    "def": "اختبار قدرة الشبكة على الاستمرار في العمل عند فشل رابط أو جهاز أساسي دون انقطاع الخدمة."
+          },
+          {
+                    "en": "Inter-VLAN Routing",
+                    "ar": "التوجيه بين الشبكات الافتراضية",
+                    "def": "تمرير حركة المرور بين VLANs مختلفة عبر راوتر أو سويتش طبقة ثالثة في طبقة التوزيع."
+          }
+],
         mcqs: [
           {
             star: false,
@@ -1402,6 +1679,58 @@
             </div>
           </div>
         `,
+        terms: [
+          {
+                    "en": "Data Link Layer",
+                    "ar": "طبقة ربط البيانات",
+                    "def": "الطبقة الثانية المسؤولة عن التأطير (Framing)، عنونة MAC، اكتشاف الأخطاء، والتحكم في الوصول للوسط."
+          },
+          {
+                    "en": "Framing",
+                    "ar": "التأطير",
+                    "def": "تغليف حزم الشبكة داخل إطارات (Frames) تحتوي على عناوين المصدر والوجهة وحقل فحص الأخطاء."
+          },
+          {
+                    "en": "MAC Address",
+                    "ar": "عنوان التحكم بالوصول للوسط",
+                    "def": "عنوان فيزيائي يُستخدم داخل الشبكة المحلية لتحديد الواجهة المرسلة والمستقبلة (Unicast, Broadcast, Multicast)."
+          },
+          {
+                    "en": "FCS / CRC",
+                    "ar": "فحص سلامة الإطار",
+                    "def": "حقل في نهاية الإطار لاكتشاف الأخطاء أثناء النقل باستخدام حساب دوري للتكرار (Cyclic Redundancy Check)."
+          },
+          {
+                    "en": "Collision Domain",
+                    "ar": "نطاق التصادم",
+                    "def": "الجزء من الشبكة الذي قد تتصادم فيه إطارات جهازين إذا أرسلا معاً؛ السويتش يجعل كل منفذ نطاقاً مستقلاً."
+          },
+          {
+                    "en": "Full Duplex",
+                    "ar": "الإرسال والاستقبال المتزامن",
+                    "def": "وضع اتصال يسمح بإرسال البيانات واستقبالها في الوقت نفسه على نفس المنفذ دون تصادم."
+          },
+          {
+                    "en": "CSMA/CD",
+                    "ar": "كشف التصادم (للسلكي المشترك)",
+                    "def": "آلية قديمة في الإيثرنت المشترك لاكتشاف التصادم وإرسال Jam Signal وإعادة المحاولة بعد تأخير عشوائي."
+          },
+          {
+                    "en": "CSMA/CA",
+                    "ar": "تجنب التصادم (للواي فاي)",
+                    "def": "آلية في شبكات Wi-Fi 802.11 تتجنب التصادم باستخدام استشعار القناة وعداد Backoff ورسائل التأكيد ACK."
+          },
+          {
+                    "en": "Backoff Counter",
+                    "ar": "عداد الانتظار العشوائي",
+                    "def": "عداد يتناقص أثناء خلو القناة ويتجمد عند انشغالها لتنظيم أولوية الإرسال بين الأجهزة اللاسلكية."
+          },
+          {
+                    "en": "Goodput",
+                    "ar": "معدل البيانات المفيدة",
+                    "def": "حجم بيانات التطبيق الفعلية ÷ الزمن الكلي للتبادل، ويكون أقل من Link Rate بسبب الـ Overhead وإعادة الإرسال."
+          }
+],
         mcqs: [
           {
             star: false,
@@ -1537,6 +1866,58 @@
             </div>
           </div>
         `,
+        terms: [
+          {
+                    "en": "MAC Learning",
+                    "ar": "تعلّم عناوين MAC",
+                    "def": "عملية قراءة السويتش لعنوان MAC المصدر و VLAN ومنفذ الدخول لتسجيلها في جدول CAM."
+          },
+          {
+                    "en": "CAM Table",
+                    "ar": "جدول عناوين MAC",
+                    "def": "جدول داخل السويتش يربط كل عنوان MAC و VLAN بالمنفذ الفيزيائي المرتبط به لتوجيه الإطارات بسرعة."
+          },
+          {
+                    "en": "Forward / Filter / Flood",
+                    "ar": "تمرير / حجب / إغراق",
+                    "def": "قرارات السويتش الثلاثة: تمرير لعنوان معروف، حجب إذا كان على نفس منفذ الدخول، أو إغراق إذا كان مجهولاً أو Broadcast."
+          },
+          {
+                    "en": "Store-and-Forward",
+                    "ar": "التخزين ثم التمرير",
+                    "def": "طريقة تبديل تستقبل الإطار كاملاً وتفحص CRC قبل تمريره؛ وهي الأدق وتمنع مرور الإطارات التالفة."
+          },
+          {
+                    "en": "Cut-Through",
+                    "ar": "التمرير السريع",
+                    "def": "طريقة تبديل تبدأ التمرير بمجرد قراءة عنوان الوجهة؛ تقلل التأخير لكنها قد تمرر إطارات تالفة."
+          },
+          {
+                    "en": "Fragment-Free",
+                    "ar": "التمرير الخالي من الشظايا",
+                    "def": "طريقة تفحص أول 64 بايت فقط لتصفية إطارات التصادم القصيرة (Runt Frames) قبل التمرير."
+          },
+          {
+                    "en": "Head-of-Line (HoL) Blocking",
+                    "ar": "حجب مقدمة الطابور",
+                    "def": "مشكلة تعطل فيها أول حزمة في طابور الدخول باقي الحزم خلفها حتى لو كانت منافذها الهدف فارغة."
+          },
+          {
+                    "en": "Virtual Output Queues (VOQs)",
+                    "ar": "طوابير الإخراج الافتراضية",
+                    "def": "تقنية تعالج HoL Blocking بإنشاء طابور منطقي منفصل في منفذ الدخول لكل منفذ خروج."
+          },
+          {
+                    "en": "Crossbar Fabric",
+                    "ar": "نسيج التبديل المصفوفي",
+                    "def": "معمارية عالية الأداء داخل السويتش تتيح مسارات داخلية متعددة متزامنة وغير متعارضة."
+          },
+          {
+                    "en": "VLAN (Virtual LAN)",
+                    "ar": "الشبكة المحلية الافتراضية",
+                    "def": "تقسيم منطقي للشبكة المحلية لعزل نطاقات البث (Broadcast Domains) وتحسين الأمان والتنظيم."
+          }
+],
         mcqs: [
           {
             star: false,
@@ -1671,6 +2052,58 @@
             </div>
           </div>
         `,
+        terms: [
+          {
+                    "en": "Broadcast Storm",
+                    "ar": "عاصفة البث",
+                    "def": "انتشار متكرر ولا نهائي لإطارات البث بسبب وجود حلقة في الطبقة الثانية مما يرفع CPU لـ 100% ويُسقط الشبكة."
+          },
+          {
+                    "en": "STP (Spanning Tree Protocol)",
+                    "ar": "بروتوكول الشجرة الممتدة",
+                    "def": "بروتوكول يمنع حلقات الطبقة الثانية بحساب شجرة خالية من الحلقات وإغلاق المسارات الاحتياطية منطقياً."
+          },
+          {
+                    "en": "Root Bridge",
+                    "ar": "الجسر الجذر",
+                    "def": "السويتش المركزي المرجعي في شجرة STP، ويُنتخب صاحب أقل قيمة Bridge ID (الأولوية + MAC)."
+          },
+          {
+                    "en": "Root Port (RP)",
+                    "ar": "منفذ الجذر",
+                    "def": "أفضل منفذ على كل سويتش غير جذري (Non-root) يوفر أقل تكلفة مسار نحو Root Bridge."
+          },
+          {
+                    "en": "Designated Port (DP)",
+                    "ar": "المنفذ المعيّن",
+                    "def": "المنفذ النشط في كل قطاع شبكي والمسؤول عن تمرير البيانات من وإلى Root Bridge."
+          },
+          {
+                    "en": "BPDU",
+                    "ar": "وحدة بيانات بروتوكول الجسر",
+                    "def": "رسائل التحكم التي تتبادلها السويتشات لانتخاب Root Bridge واكتشاف تغيرات الطوبولوجيا."
+          },
+          {
+                    "en": "PortFast & BPDU Guard",
+                    "ar": "منفذ الحافة وحماية BPDU",
+                    "def": "PortFast يُسرّع انتقال منافذ المستخدمين، بينما BPDU Guard يغلق المنفذ فوراً إذا وصلت إليه رسالة BPDU."
+          },
+          {
+                    "en": "Root Guard",
+                    "ar": "حماية الجذر",
+                    "def": "ميزة تمنع سويتشاً غريباً بأولوية أقل من أن يصبح Root Bridge بوضع المنفذ في حالة root-inconsistent."
+          },
+          {
+                    "en": "UDLD & Loop Guard",
+                    "ar": "كشف الروابط أحادية الاتجاه",
+                    "def": "حمايات تكتشف أعطال الاستقبال (Rx) وتمنع تحول منفذ محجوب إلى نشط بالخطأ مسبباً حلقة."
+          },
+          {
+                    "en": "Campus Fabric (Underlay/Overlay)",
+                    "ar": "نسيج الحرم الجامعي",
+                    "def": "بنية حديثة تجمع شبكة موجهة أساسية (Routed Underlay) مع طبقة منطقية (Overlay) وأدوار Edge و Control-plane و Border."
+          }
+],
         mcqs: [
           {
             star: false,
@@ -1801,6 +2234,48 @@
             </div>
           </div>
         `,
+        terms: [
+          {
+                    "en": "IPv4 Address",
+                    "ar": "عنوان IPv4",
+                    "def": "عنوان منطقي طوله 32 بت (4 أوكتيتات) يحدد الشبكة والمضيف لتوجيه الحزم بين الشبكات."
+          },
+          {
+                    "en": "Subnet Mask",
+                    "ar": "قناع الشبكة",
+                    "def": "قيمة 32 بت تميز جزء الشبكة (بتات 1) عن جزء المضيفين (بتات 0) في عنوان IPv4."
+          },
+          {
+                    "en": "Longest Prefix Match (LPM)",
+                    "ar": "مطابقة أطول بادئة",
+                    "def": "القاعدة التي يتبعها الراوتر لاختيار المسار الأكثر تحديداً (الأطول في عدد بتات Prefix) عند تعدد التطابقات."
+          },
+          {
+                    "en": "Default Route (0.0.0.0/0)",
+                    "ar": "المسار الافتراضي",
+                    "def": "مسار بطول بادئة 0 بت يُستخدم كخيار أخير عندما لا يطابق عنوان الوجهة أي مسار أكثر تحديداً."
+          },
+          {
+                    "en": "RFC 1918 Private Ranges",
+                    "ar": "النطاقات الخاصة",
+                    "def": "العناوين المحجوزة للاستخدام الداخلي (10/8، 172.16/12، 192.168/16) ولا تُمرر عبر الإنترنت العام."
+          },
+          {
+                    "en": "Network & Broadcast Address",
+                    "ar": "عنوان الشبكة والبث",
+                    "def": "أول عنوان يمثل الشبكة وآخر عنوان للبث؛ لذا عدد العناوين القابلة للاستخدام = 2^h − 2."
+          },
+          {
+                    "en": "Magic Number",
+                    "ar": "الرقم السحري",
+                    "def": "طريقة سريعة لحساب حجم بلوك الشبكة: 256 − آخر أوكتيت غير صفري في قناع الشبكة."
+          },
+          {
+                    "en": "DHCP Exclusion",
+                    "ar": "استثناء عناوين DHCP",
+                    "def": "استبعاد العناوين الثابتة مثل الـ Gateway والطابعات والسيرفرات من نطاق التوزيع الديناميكي لمنع التعارض."
+          }
+],
         mcqs: [
           {
             star: false,
@@ -1923,6 +2398,43 @@
             </div>
           </div>
         `,
+        terms: [
+          {
+                    "en": "CIDR",
+                    "ar": "التوجيه غير الصنفي بين النطاقات",
+                    "def": "طريقة تمثيل عناوين الشبكات باستخدام عدد البتات المشتركة (مثل /12 أو /24) بدلاً من الفئات الثابتة."
+          },
+          {
+                    "en": "VLSM",
+                    "ar": "أقنعة الشبكة متغيرة الطول",
+                    "def": "تقنية تسمح بتقسيم الشبكة الأم إلى شبكات فرعية بأحجام مختلفة حسب احتياج كل قسم لتقليل الهدر."
+          },
+          {
+                    "en": "Largest Subnet First",
+                    "ar": "تخصيص الشبكة الأكبر أولاً",
+                    "def": "القاعدة الذهبية في VLSM بترتيب الأقسام تنازلياً لضمان محاذاة الحدود ومنع تداخل النطاقات."
+          },
+          {
+                    "en": "Contiguous Subnets",
+                    "ar": "الشبكات المتجاورة",
+                    "def": "تخصيص نطاقات عناوين متلاصقة للشبكات المرتبطة لتسهيل تجميعها في جدول التوجيه."
+          },
+          {
+                    "en": "Route Aggregation",
+                    "ar": "تجميع المسارات (التلخيص)",
+                    "def": "دمج عدة شبكات فرعية متجاورة في مسار ملخص واحد (مثل 172.16.0.0/20) لتقليل حجم جدول التوجيه."
+          },
+          {
+                    "en": "Overlapping Subnets",
+                    "ar": "تداخل الشبكات الفرعية",
+                    "def": "خطأ تصميمي يشترك فيه نطاقان في نفس العناوين، مما يربك التوجيه ويتسبب في فشل الاتصال."
+          },
+          {
+                    "en": "Future Expansion Space",
+                    "ar": "مساحة التوسع المستقبلي",
+                    "def": "نطاق عناوين متجاور يُحجز مسبقاً لإضافة أقسام أو أجهزة جديدة دون إعادة ترقيم الشبكة."
+          }
+],
         mcqs: [
           {
             star: true,
@@ -2066,6 +2578,63 @@
             </div>
           </div>
         `,
+        terms: [
+          {
+                    "en": "SDN (Software Defined Networking)",
+                    "ar": "الشبكات المعرّفة برمجياً",
+                    "def": "نهج يفصل مستوى التحكم (Control Plane) عن مستوى البيانات (Data Plane) ويديرهما بمتحكم برمجي مركزي."
+          },
+          {
+                    "en": "Control Plane",
+                    "ar": "مستوى التحكم",
+                    "def": "المتحكم المركزي الذي يحفظ خريطة الشبكة ويحسب المسارات ويُصدر قواعد التمرير للأجهزة."
+          },
+          {
+                    "en": "Data Plane",
+                    "ar": "مستوى البيانات",
+                    "def": "طبقة السويتشات والراوترات الفيزيائية والافتراضية التي تنفذ تمرير الحزم وفق القواعد المثبتة."
+          },
+          {
+                    "en": "Application Layer",
+                    "ar": "طبقة التطبيقات",
+                    "def": "تطبيقات الشبكة وأدوات الأتمتة والتنسيق التي تبرمج سياسات الشبكة عبر واجهة مفتوحة."
+          },
+          {
+                    "en": "Northbound APIs",
+                    "ar": "الواجهات الشمالية",
+                    "def": "حلقة الوصل بين طبقة التطبيقات ووحدة التحكم المركزية لبرمجة سلوك الشبكة وإدارتها."
+          },
+          {
+                    "en": "Southbound APIs",
+                    "ar": "الواجهات الجنوبية",
+                    "def": "حلقة الوصل بين وحدة التحكم وأجهزة التمرير (مثل بروتوكول OpenFlow) لدفع القواعد وجلب الإحصاءات."
+          },
+          {
+                    "en": "OpenFlow (ONF)",
+                    "ar": "بروتوكول OpenFlow",
+                    "def": "أول واجهة قياسية بين المتحكم والسويتشات عبر قناة SSL لإضافة أو تعديل أو حذف قواعد التدفق."
+          },
+          {
+                    "en": "Flow / Group / Meter Tables",
+                    "ar": "جداول OpenFlow الثلاثة",
+                    "def": "Flow لمطابقة الحزم وتحديد الإجراءات، Group لتنفيذ إجراءات على تدفق أو أكثر، و Meter للتحكم بمعدل الحركة."
+          },
+          {
+                    "en": "Reactive vs. Proactive Mode",
+                    "ar": "الوضع التفاعلي مقابل الاستباقي",
+                    "def": "Reactive يثبت القواعد عند وصول أول حزمة (يسبب تأخير وحمل)، بينما Proactive يثبتها مسبقاً."
+          },
+          {
+                    "en": "ECMP / UCMP",
+                    "ar": "التوجيه متعدد المسارات",
+                    "def": "ECMP يوزع الحمل على مسارات متساوية التكلفة، و UCMP يوزع نسبة أكبر للمسارات الأعلى سعة."
+          },
+          {
+                    "en": "QoS-Based Routing",
+                    "ar": "التوجيه المعتمد على جودة الخدمة",
+                    "def": "اختيار المسار بناءً على التأخير (Delay) وفقدان الحزم (Packet Loss) وعرض النطاق (Bandwidth)."
+          }
+],
         mcqs: [
           {
             star: true,
@@ -2348,15 +2917,19 @@
     let activeLecId = 1;
     let activeTab = "concepts";
     let starOnly = false;
+    let glossaryScope = "lecture";
+    let glossaryQuery = "";
     let l4Step = 0;
     const quizAnswers = {}; // key: `${lecId}-${qIndex}` -> selectedOptIndex
 
     function init() {
       const totalMcq = LECTURES.reduce((s, l) => s + l.mcqs.length, 0);
       const totalWritten = LECTURES.reduce((s, l) => s + l.written.length, 0);
+      const totalTerms = LECTURES.reduce((s, l) => s + (l.terms ? l.terms.length : 0), 0);
       document.getElementById("stat-lectures").textContent = LECTURES.length;
       document.getElementById("stat-mcqs").textContent = totalMcq;
       document.getElementById("stat-written").textContent = totalWritten;
+      document.getElementById("stat-terms").textContent = totalTerms;
 
       renderLectureCards();
       bindTabs();
@@ -2399,6 +2972,7 @@
       document.getElementById("active-lecture-heading").innerHTML = `${lec.numLabel}: <span class="ltr">${lec.title}</span>`;
       document.getElementById("badge-quiz").textContent = `${lec.mcqs.length} سؤال`;
       document.getElementById("badge-written").textContent = `${lec.written.length}`;
+      document.getElementById("badge-glossary").textContent = `${(lec.terms || []).length}`;
       renderTabContent();
     }
 
@@ -2419,8 +2993,10 @@
         initLectureWidgets(lec.id);
       } else if (activeTab === "quiz") {
         renderQuiz(lec, container);
-      } else {
+      } else if (activeTab === "written") {
         renderWritten(lec, container);
+      } else {
+        renderGlossary(lec, container);
       }
     }
 
@@ -2705,6 +3281,102 @@
       const el = document.getElementById(`w-ans-${lecId}-${idx}`);
       const isOpen = el.classList.toggle("open");
       btn.textContent = isOpen ? "إخفاء الإجابة النموذجية" : "اعرض الإجابة النموذجية";
+    }
+
+
+    // Glossary Rendering
+    function renderGlossary(lec, container) {
+      const totalTerms = LECTURES.reduce((s, l) => s + (l.terms ? l.terms.length : 0), 0);
+      container.innerHTML = `
+        <div class="glossary-toolbar">
+          <input
+            type="search"
+            id="glossary-search-input"
+            class="glossary-search"
+            placeholder="ابحث عن مصطلح بالعربي أو الإنجليزي..."
+            value="${escapeAttr(glossaryQuery)}"
+            oninput="onGlossarySearch(this.value)"
+          />
+          <div class="glossary-scope">
+            <button class="pill-btn ${glossaryScope === "lecture" ? "active" : ""}" onclick="setGlossaryScope('lecture')">
+              ${lec.numLabel} (${(lec.terms || []).length})
+            </button>
+            <button class="pill-btn ${glossaryScope === "all" ? "active" : ""}" onclick="setGlossaryScope('all')">
+              كل المحاضرات (${totalTerms})
+            </button>
+          </div>
+        </div>
+        <div class="glossary-count-note" id="glossary-count-note"></div>
+        <div class="glossary-grid" id="glossary-grid"></div>
+      `;
+      renderGlossaryItems(lec);
+    }
+
+    function escapeAttr(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function setGlossaryScope(scope) {
+      glossaryScope = scope;
+      const lec = LECTURES.find(l => l.id === activeLecId);
+      const container = document.getElementById("tab-content");
+      renderGlossary(lec, container);
+    }
+
+    function onGlossarySearch(val) {
+      glossaryQuery = val;
+      const lec = LECTURES.find(l => l.id === activeLecId);
+      renderGlossaryItems(lec);
+    }
+
+    function renderGlossaryItems(lec) {
+      const q = glossaryQuery.trim().toLowerCase();
+      let items = [];
+      if (glossaryScope === "all") {
+        LECTURES.forEach(l => {
+          (l.terms || []).forEach(t => items.push({ ...t, lecLabel: l.numLabel, lecId: l.id }));
+        });
+      } else {
+        (lec.terms || []).forEach(t => items.push({ ...t, lecLabel: lec.numLabel, lecId: lec.id }));
+      }
+
+      const filtered = q
+        ? items.filter(t =>
+            t.en.toLowerCase().includes(q) ||
+            t.ar.toLowerCase().includes(q) ||
+            t.def.toLowerCase().includes(q)
+          )
+        : items;
+
+      const noteEl = document.getElementById("glossary-count-note");
+      if (noteEl) {
+        noteEl.textContent = glossaryScope === "all"
+          ? `عرض ${filtered.length} من ${items.length} مصطلح عبر جميع المحاضرات`
+          : `عرض ${filtered.length} من ${items.length} مصطلح مستخرج من ${lec.numLabel}`;
+      }
+
+      const gridEl = document.getElementById("glossary-grid");
+      if (!gridEl) return;
+
+      if (!filtered.length) {
+        gridEl.innerHTML = `<div class="glossary-empty">لا توجد مصطلحات مطابقة لبحثك. جرّب كلمة أخرى أو بدّل إلى "كل المحاضرات".</div>`;
+        return;
+      }
+
+      gridEl.innerHTML = filtered.map(t => `
+        <div class="term-card">
+          <div class="term-head">
+            <div class="term-en">${t.en}</div>
+            ${glossaryScope === "all" ? `<span class="term-lec-badge">${t.lecLabel}</span>` : ""}
+          </div>
+          <span class="term-ar">${t.ar}</span>
+          <p class="term-def">${t.def}</p>
+        </div>
+      `).join("");
     }
 
     init();
