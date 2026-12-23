@@ -1085,35 +1085,14 @@
       {
         id: 1,
         numLabel: "المحاضرة 1",
-        title: "Course Intro & Engineering Flow",
+        title: "Engineering Flow & Foundations",
         sub: "مراحل التحليل والمعمارية والتصميم",
         summary: [
-          "المادة SWE313 (3rd Level - CS, Prerequisite: CSC 215): تركز على تحليل الأداء، الشبكات متعددة الوصول (Multi-access)، هياكل السويتشات، وبروتوكولات الإنترنت.",
-          "توزيع الدرجات: 10% Midterm + 10% أعمال فصلية + 10% شفوي + 10% عملي + 60% Final = 100%.",
-          "الهندسة الشبكية تتبع 3 مراحل متصلة: Analysis (ماذا نحتاج؟) ← Architecture (كيف نُنظّم الشبكة؟) ← Design (ما الأجهزة والموديلات والمواقع بالضبط؟).",
-          "يجب دائماً تحليل المشكلة قبل شراء المعدات (تجنب Premature Solution Selection مثل شراء سويتشات أسرع قبل فحص السبب الجذري)."
+          "الهندسة الشبكية تتبع 3 مراحل متصلة: Analysis (ماذا نحتاج؟) ← Architecture (كيف نُنظّم الشبكة؟) ← Design (ما الأجهزة والموديلات والمواقع بالضبط؟)، تليها مرحلة التنفيذ والتشغيل (Implementation).",
+          "يجب دائماً تحليل المشكلة قبل شراء المعدات (تجنب Premature Solution Selection مثل شراء سويتشات أسرع قبل فحص السبب الجذري).",
+          "الأسباب الجذرية لبطء الشبكة تشمل: Network oversubscription، أخطاء Duplex أو أعطال الكابلات، زيادة Broadcast traffic، بطء السيرفرات، وسوء تصميم Layer 3."
         ],
         conceptsHtml: `
-          <div class="card">
-            <div class="card-title">مواصفات المقرر وتوزيع الدرجات (Course Specification)</div>
-            <div class="concept-grid">
-              <div class="mini-box">
-                <span class="kw-badge">Basic Data</span>
-                <h4>SWE313 — Networks Analysis &amp; Design</h4>
-                <p>المستوى الثالث (Computer Science) — مادة إجبارية (3 ساعات معتمدة: 2 نظري + 2 عملي). المتطلب السابق: <span class="ltr">CSC 215</span>.</p>
-              </div>
-              <div class="mini-box">
-                <span class="kw-badge">Assessments</span>
-                <h4>توزيع التقييم (100%)</h4>
-                <ul>
-                  <li>Midterm: 10% | Semester Work: 10%</li>
-                  <li>Oral: 10% | Practical: 10%</li>
-                  <li>Final Examination: 60%</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
           <div class="card">
             <div class="card-title">تجربة تفاعلية: محاكي المراحل الهندسية الثلاث (Analysis → Architecture → Design)</div>
             <p style="color: var(--text-muted); font-size: 0.92rem;">اضغط على كل مرحلة لتتعرف على وظيفتها، ومخرجاتها، وكيف تنطبق على مثال <strong>شبكة الجامعة (2,000 طالب)</strong>:</p>
@@ -1216,20 +1195,6 @@
             opts: ["Duplex errors or link faults", "Excessive broadcast traffic", "Slow servers or poor Layer 3 design", "All of the above"],
             ans: 3,
             exp: "كل هذه العوامل (أخطاء Duplex، البث المفرط، بطء السيرفرات، وسوء تصميم L3) يمكن أن تسبب بطء الشبكة."
-          },
-          {
-            star: false,
-            q: "What is the prerequisite course for SWE313 (Networks Analysis & Design)?",
-            opts: ["CSC 101", "CSC 215", "SWE 200", "AI 310"],
-            ans: 1,
-            exp: "وفقاً لمواصفات المقرر في المحاضرة 1، المتطلب السابق للمادة هو CSC 215."
-          },
-          {
-            star: false,
-            q: "In SWE313 course assessment, what percentage is allocated to the Final Term Examination?",
-            opts: ["40%", "50%", "60%", "70%"],
-            ans: 2,
-            exp: "توزيع الدرجات: 60% للامتحان النهائي و10% لكل من الميدترم، أعمال الفصل، الشفوي، والعملي."
           }
         ],
         written: [
